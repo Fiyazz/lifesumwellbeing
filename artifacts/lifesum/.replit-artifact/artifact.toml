@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "LIFESUM"
+description = "A safety-first wellness companion for personal wellbeing, mindfulness check-ins, early warning awareness, and caring for a child when they feel unwell."
+version = "1.0.0"
+id = "artifacts/lifesum"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26053
+
+[services.development]
+run = "pnpm --filter @workspace/lifesum run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lifesum", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lifesum/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26053"
+BASE_PATH = "/"
